@@ -12,6 +12,28 @@ they build.
 
 ## Quick Start
 
+Image:
+
+```text
+ghcr.io/alsak0de/adb2mqtt:latest
+```
+
+Run with Docker:
+
+```sh
+docker volume create adb2mqtt-keys
+
+docker run -d \
+  --name adb2mqtt \
+  --restart unless-stopped \
+  -e ADB_HOSTS='firetv@192.168.86.192:5555' \
+  -e MQTT_URL='mqtt://192.168.86.10:1883' \
+  -v adb2mqtt-keys:/root/.android \
+  ghcr.io/alsak0de/adb2mqtt:latest
+```
+
+Run with Compose:
+
 ```yaml
 services:
   adb2mqtt:
