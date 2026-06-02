@@ -1,0 +1,5 @@
+Sessions Stack - have 1 sessions:
+  MediaSessionRecord{123 com.netflix.ninja/Netflix}
+    ownerPid=111, uid=10001, package=com.netflix.ninja
+    state=PlaybackState {state=3, position=142000, actions=ACTION_PLAY|ACTION_PAUSE|ACTION_SEEK_TO}
+    metadata=MediaMetadata {android.media.metadata.TITLE=Blade Runner 2049, android.media.metadata.DURATION=5460000}

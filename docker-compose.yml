@@ -1,0 +1,11 @@
+services:
+  adb2mqtt:
+    image: ghcr.io/alsak0de/adb2mqtt:latest
+    container_name: adb2mqtt
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - adb2mqtt-keys:/root/.android
+
+volumes:
+  adb2mqtt-keys:

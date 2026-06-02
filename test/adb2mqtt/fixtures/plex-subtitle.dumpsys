@@ -1,0 +1,5 @@
+Sessions Stack - have 1 sessions:
+  MediaSessionRecord{789 com.plexapp.android/Plex}
+    ownerPid=333, uid=10003, package=com.plexapp.android
+    state=PlaybackState {state=3, position=90000, actions=ACTION_PLAY|ACTION_PAUSE|ACTION_SKIP_TO_NEXT|ACTION_SKIP_TO_PREVIOUS|ACTION_SEEK_TO}
+    metadata=MediaMetadata {android.media.metadata.TITLE=The One Where Everybody Finds Out, android.media.metadata.DISPLAY_SUBTITLE=Friends - S05E14, android.media.metadata.ALBUM=Friends, android.media.metadata.DURATION=1320000}

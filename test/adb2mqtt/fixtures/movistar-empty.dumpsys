@@ -1,0 +1,5 @@
+Sessions Stack - have 1 sessions:
+  MediaSessionRecord{321 es.movistarplus.androidtv/Player}
+    ownerPid=444, uid=10004, package=es.movistarplus.androidtv
+    state=PlaybackState {state=3, position=0, actions=ACTION_PLAY|ACTION_PAUSE}
+    metadata=MediaMetadata {}

@@ -1,0 +1,5 @@
+Sessions Stack - have 1 sessions:
+  MediaSessionRecord{456 com.amazon.amazonvideo.livingroom/PrimeVideo}
+    ownerPid=222, uid=10002, package=com.amazon.amazonvideo.livingroom
+    state=PlaybackState {state=3, position=1000, actions=PLAY,PAUSE,SEEK_TO}
+    metadata=MediaMetadata {android.media.metadata.TITLE=The Expanse, android.media.metadata.ARTIST=Prime Video, android.media.metadata.DURATION=3600000}
