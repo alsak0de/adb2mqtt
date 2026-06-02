@@ -1,4 +1,5 @@
 node_modules/
+.android/
 .env
 .DS_Store
 npm-debug.log*

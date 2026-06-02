@@ -1,6 +1,8 @@
 import { spawn } from "node:child_process";
 import adbkit from "@devicefarmer/adbkit";
 
+let resolvedAdbkitApi;
+
 export async function ensureAdbServer(config, logger) {
   const adb = spawn("adb", ["start-server"], {
     env: { ...process.env, ADB_VENDOR_KEYS: config.adbKeyDir },
@@ -28,8 +30,9 @@ export async function ensureAdbServer(config, logger) {
 }
 
 export function createAdbClientFactory(config) {
+  const adbkitApi = getAdbkitApi();
   return (hostConfig) => {
-    const client = adbkit.createClient({
+    const client = adbkitApi.Adb.createClient({
       host: config.adbServerHost,
       port: config.adbServerPort
     });
@@ -41,6 +44,7 @@ export class AdbHostClient {
   constructor({ client, hostConfig }) {
     this.client = client;
     this.hostConfig = hostConfig;
+    this.device = client.getDevice(hostConfig.serial);
   }
 
   async connect() {
@@ -60,8 +64,8 @@ export class AdbHostClient {
   }
 
   async shell(command) {
-    const stream = await this.client.shell(this.hostConfig.serial, command);
-    const stdout = await adbkit.util.readAll(stream);
+    const stream = await this.device.shell(command);
+    const stdout = await getAdbkitApi().util.readAll(stream);
     return stdout.toString();
   }
 
@@ -88,15 +92,15 @@ export class AdbHostClient {
   }
 
   async install(pathOrUrl) {
-    return this.client.install(this.hostConfig.serial, pathOrUrl);
+    return this.device.install(pathOrUrl);
   }
 
   async uninstall(packageName) {
-    return this.client.uninstall(this.hostConfig.serial, packageName);
+    return this.device.uninstall(packageName);
   }
 
   async reboot(mode) {
-    return this.client.reboot(this.hostConfig.serial, mode || undefined);
+    return this.device.reboot(mode || undefined);
   }
 }
 
@@ -104,4 +108,24 @@ export function shellEscape(value) {
   const text = String(value);
   if (/^[A-Za-z0-9_./:@%+=,-]+$/.test(text)) return text;
   return `'${text.replace(/'/g, "'\\''")}'`;
+}
+
+export function resolveAdbkitApi(moduleValue) {
+  const candidates = [moduleValue, moduleValue?.default, moduleValue?.default?.default].filter(Boolean);
+  const Adb = candidates.find((candidate) => candidate.Adb)?.Adb;
+  const util = candidates.find((candidate) => candidate.util)?.util;
+
+  if (typeof Adb?.createClient !== "function") {
+    throw new Error("@devicefarmer/adbkit does not expose Adb.createClient");
+  }
+  if (typeof util?.readAll !== "function") {
+    throw new Error("@devicefarmer/adbkit does not expose util.readAll");
+  }
+
+  return { Adb, util };
+}
+
+function getAdbkitApi() {
+  resolvedAdbkitApi ??= resolveAdbkitApi(adbkit);
+  return resolvedAdbkitApi;
 }
