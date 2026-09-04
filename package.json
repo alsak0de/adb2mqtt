@@ -4,6 +4,25 @@
   "private": false,
   "type": "module",
   "description": "MQTT bridge for ADB-over-IP devices",
+  "license": "MIT",
+  "author": "alsak0de",
+  "homepage": "https://github.com/alsak0de/adb2mqtt#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alsak0de/adb2mqtt.git"
+  },
+  "bugs": {
+    "url": "https://github.com/alsak0de/adb2mqtt/issues"
+  },
+  "keywords": [
+    "adb",
+    "mqtt",
+    "android",
+    "fire-tv",
+    "android-tv",
+    "home-automation",
+    "bridge"
+  ],
   "bin": {
     "adb2mqtt": "./bin/adb2mqtt.mjs"
   },

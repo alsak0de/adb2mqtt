@@ -182,6 +182,9 @@ Friendly names accepted by `cmd/key`: `HOME`, `BACK`, `OK`, `PLAY_PAUSE`,
 `ADB_ALLOW_REBOOT=false` by default. MQTT broker ACLs are the authorization
 boundary for command topics.
 
+See [SECURITY.md](SECURITY.md) for the full threat model and how to report a
+vulnerability.
+
 ## Development
 
 ```sh
@@ -189,3 +192,7 @@ npm install
 npm test
 npm run lint
 ```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
